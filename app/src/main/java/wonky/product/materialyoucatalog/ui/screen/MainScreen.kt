@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -100,31 +101,48 @@ import wonky.product.materialyoucatalog.core.SlidersLink
 import wonky.product.materialyoucatalog.core.TabLink
 import wonky.product.materialyoucatalog.core.TextFieldsLink
 import wonky.product.materialyoucatalog.core.TooltipsLink
+import wonky.product.materialyoucatalog.core.TravelHomeScreenLink
+import wonky.product.materialyoucatalog.core.FinanceDashboardScreenLink
+import wonky.product.materialyoucatalog.core.WellnessRoutineScreenLink
+import wonky.product.materialyoucatalog.core.SpaceExplorerScreenLink
 import wonky.product.materialyoucatalog.ui.drawer.DrawerMenu
 import wonky.product.materialyoucatalog.ui.drawer.DrawerScreen
 import wonky.product.materialyoucatalog.ui.screen.actions.ButtonScreen
+import wonky.product.materialyoucatalog.ui.screen.actions.SwipeToDismissScreen
 import wonky.product.materialyoucatalog.ui.screen.animation.AnimateAsStateScreen
 import wonky.product.materialyoucatalog.ui.screen.animation.AnimatedContentScreen
 import wonky.product.materialyoucatalog.ui.screen.animation.AnimatedVisibilityScreen
 import wonky.product.materialyoucatalog.ui.screen.communication.ProgressIndicatorScreen
+import wonky.product.materialyoucatalog.ui.screen.communication.SnackbarScreen
 import wonky.product.materialyoucatalog.ui.screen.containment.BadgeScreen
+import wonky.product.materialyoucatalog.ui.screen.containment.BottomSheetScreen
 import wonky.product.materialyoucatalog.ui.screen.containment.CardScreen
 import wonky.product.materialyoucatalog.ui.screen.containment.CarouselScreen
 import wonky.product.materialyoucatalog.ui.screen.containment.DialogScreen
+import wonky.product.materialyoucatalog.ui.screen.containment.ListScreen
 import wonky.product.materialyoucatalog.ui.screen.containment.TabScreen
 import wonky.product.materialyoucatalog.ui.screen.containment.ToolTipScreen
 import wonky.product.materialyoucatalog.ui.screen.layouts.BoxScreen
 import wonky.product.materialyoucatalog.ui.screen.layouts.ColumnAndRowScreen
+import wonky.product.materialyoucatalog.ui.screen.layouts.DividerScreen
 import wonky.product.materialyoucatalog.ui.screen.navigation.AppBarScreen
 import wonky.product.materialyoucatalog.ui.screen.navigation.NavigationRailScreen
 import wonky.product.materialyoucatalog.ui.screen.navigation.SearchBarScreen
 import wonky.product.materialyoucatalog.ui.screen.selection.ChipScreen
+import wonky.product.materialyoucatalog.ui.screen.selection.CheckboxScreen
 import wonky.product.materialyoucatalog.ui.screen.selection.DatePickerScreen
+import wonky.product.materialyoucatalog.ui.screen.selection.RadioButtonScreen
 import wonky.product.materialyoucatalog.ui.screen.selection.SliderScreen
+import wonky.product.materialyoucatalog.ui.screen.selection.SwitchScreen
+import wonky.product.materialyoucatalog.ui.screen.selection.TimePickerScreen
 import wonky.product.materialyoucatalog.ui.screen.showcases.circularcarousel.CircularCarouselScreen
 import wonky.product.materialyoucatalog.ui.screen.showcases.facebooklogin.FacebookLoginScreen
 import wonky.product.materialyoucatalog.ui.screen.showcases.gmail.GmailMainScreen
 import wonky.product.materialyoucatalog.ui.screen.showcases.samsungalarm.SamsungAlarmScreen
+import wonky.product.materialyoucatalog.ui.screen.showcases.travel.TravelHomeScreen
+import wonky.product.materialyoucatalog.ui.screen.showcases.finance.FinanceDashboardScreen
+import wonky.product.materialyoucatalog.ui.screen.showcases.wellness.WellnessRoutineScreen
+import wonky.product.materialyoucatalog.ui.screen.showcases.space.SpaceExplorerScreen
 import wonky.product.materialyoucatalog.ui.screen.style.FontScreen
 import wonky.product.materialyoucatalog.ui.screen.textinputs.TextFieldScreen
 
@@ -236,7 +254,6 @@ private fun BottomSheetContent(
 }
 
 @RequiresApi(Build.VERSION_CODES.O)
-@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainContent(
@@ -265,7 +282,11 @@ fun MainContent(
             sourceCodeProvided = (controller.currentDestination?.route?.startsWith("Style") == true ||
                     controller.currentDestination?.route?.startsWith("Home") == true||
                     controller.currentDestination?.route?.startsWith("Communication/ProgressIndicators") == true||
+                    controller.currentDestination?.route?.startsWith("Communication/Snackbars") == true||
+                    controller.currentDestination?.route?.startsWith("Actions/SwipeToDismiss") == true||
                     controller.currentDestination?.route?.startsWith("Containment/Dialogs") == true||
+                    controller.currentDestination?.route?.startsWith("Containment/BottomSheets") == true||
+                    controller.currentDestination?.route?.startsWith("Containment/Lists") == true||
                     controller.currentDestination?.route?.startsWith("Containment/Tooltips") == true||
                     controller.currentDestination?.route?.startsWith("Containment/Badges") == true||
                     controller.currentDestination?.route?.startsWith("Containment/Tab") == true||
@@ -275,6 +296,11 @@ fun MainContent(
                     controller.currentDestination?.route?.startsWith("Navigation/SearchBar") == true||
                     controller.currentDestination?.route?.startsWith("Selection/Chips") == true||
                     controller.currentDestination?.route?.startsWith("Selection/Sliders") == true||
+                    controller.currentDestination?.route?.startsWith("Selection/Checkboxes") == true||
+                    controller.currentDestination?.route?.startsWith("Selection/RadioButtons") == true||
+                    controller.currentDestination?.route?.startsWith("Selection/Switches") == true||
+                    controller.currentDestination?.route?.startsWith("Selection/TimePickers") == true||
+                    controller.currentDestination?.route?.startsWith("Layouts/Dividers") == true||
                     controller.currentDestination?.route?.startsWith("Actions/Buttons") == true)!= true
             controller.currentDestination?.route?.let { currentRoute = it }
         }
@@ -332,11 +358,12 @@ fun MainContent(
             }
         },
         floatingActionButtonPosition = FabPosition.Center
-    ) { it ->
+    ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = it.calculateTopPadding())
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding)
         ) {
             NavHost(
                 navController = navController,
@@ -390,6 +417,33 @@ fun MainContent(
                         FullScreenAd.showInterstitial(context = context) {}
                     }
                     ProgressIndicatorScreen()
+                }
+                composable(DrawerMenu.Snackbars.route) {
+                    SnackbarScreen()
+                }
+                composable(DrawerMenu.SwipeToDismiss.route) {
+                    SwipeToDismissScreen()
+                }
+                composable(DrawerMenu.BottomSheets.route) {
+                    BottomSheetScreen()
+                }
+                composable(DrawerMenu.Lists.route) {
+                    ListScreen()
+                }
+                composable(DrawerMenu.Checkboxes.route) {
+                    CheckboxScreen()
+                }
+                composable(DrawerMenu.RadioButtons.route) {
+                    RadioButtonScreen()
+                }
+                composable(DrawerMenu.Switches.route) {
+                    SwitchScreen()
+                }
+                composable(DrawerMenu.TimePickers.route) {
+                    TimePickerScreen()
+                }
+                composable(DrawerMenu.Dividers.route) {
+                    DividerScreen()
                 }
                 composable(DrawerMenu.Chips.route) {
                     if(mainViewModel.checkShowAd()){
@@ -454,6 +508,18 @@ fun MainContent(
                 composable(DrawerMenu.GoogleMail.route) {
                     FullScreenAd.showInterstitial(context = context) {}
                     GmailMainScreen()
+                }
+                composable(DrawerMenu.TravelHome.route) {
+                    TravelHomeScreen()
+                }
+                composable(DrawerMenu.FinanceDashboard.route) {
+                    FinanceDashboardScreen()
+                }
+                composable(DrawerMenu.WellnessRoutine.route) {
+                    WellnessRoutineScreen()
+                }
+                composable(DrawerMenu.SpaceExplorer.route) {
+                    SpaceExplorerScreen()
                 }
                 //composable(DrawerMenu.UpdateTransition.route) { UpdateTransitionScreen() }
                 composable(DrawerMenu.Tooltips.route) {
@@ -631,6 +697,10 @@ fun SourceCodeScreen(
         "Showcases/FacebookLogin" -> FacebookLoginScreenLink
         "Showcases/GoogleMail" -> GmailScreenLink
         "Showcases/CircularCarousel" -> CarouselScreenLink
+        "Showcases/TravelHome" -> TravelHomeScreenLink
+        "Showcases/FinanceDashboard" -> FinanceDashboardScreenLink
+        "Showcases/WellnessRoutine" -> WellnessRoutineScreenLink
+        "Showcases/SpaceExplorer" -> SpaceExplorerScreenLink
         "Selection/DatePickers" -> DatePickerLink
         "Navigation/SearchBar" -> SearchBarLink
         "Containment/Tab" -> TabLink

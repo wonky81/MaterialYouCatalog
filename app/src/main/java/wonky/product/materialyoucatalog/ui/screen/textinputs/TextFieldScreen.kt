@@ -1,5 +1,7 @@
 package wonky.product.materialyoucatalog.ui.screen.textinputs
 
+import wonky.product.materialyoucatalog.ui.screen.DemoSourceCode
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -45,6 +47,8 @@ fun TextFieldScreen() {
         Overview(stringResource(R.string.overview_textfield))
         MaterialElementScreen(
             title = "Filled TextField",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                MYFilledTextField(\n                    message = message,\n                    isEnabled = filledTextFieldEnabled,\n                    isReadOnly = filledTextFieldReadOnly,\n                    onMessageChange = { message = it },\n                    label = { if(filledTextFieldHasLabel) Text(\"Label Area\") },\n                    hasLeadingIcon = filledTextFieldHasLeadingIcon,\n                    hasTrailingIcon = filledTextFieldHasTrailingIcon,\n                    placeholder = { if(filledTextFieldHasPlaceHolder) Text(\"PlaceHolder Area\") },\n                    hasSupportingText = filledTextFieldHasSupportingText,\n                    supportingText = \"Supporting Text\",\n                    isError = filledTextFieldIsError\n                )\n            }") },
             componentContent = {
                 MYFilledTextField(
                     message = message,
@@ -112,6 +116,8 @@ fun TextFieldScreen() {
 
         MaterialElementScreen(
             title = "Outlined Filled TextField",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                MYOutlinedFilledTextField(\n                    message = message,\n                    isEnabled = outlinedFilledTextFieldEnabled,\n                    isReadOnly = outlinedFilledTextFieldReadOnly,\n                    onMessageChange = { message = it },\n                    label = { if(outlinedFilledTextFieldHasLabel) Text(\"Label Area\") },\n                    hasLeadingIcon = outlinedFilledTextFieldHasLeadingIcon,\n                    hasTrailingIcon = outlinedFilledTextFieldHasTrailingIcon,\n                    placeholder = { if(outlinedFilledTextFieldHasPlaceHolder) Text(\"PlaceHolder Area\") },\n                    hasSupportingText = outlinedFilledTextFieldHasSupportingText,\n                    supportingText = \"Supporting Text\",\n                    isError = outlinedFilledTextFieldIsError\n                )\n            }") },
             componentContent = {
                 MYOutlinedFilledTextField(
                     message = message,

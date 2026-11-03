@@ -1,5 +1,7 @@
 package wonky.product.materialyoucatalog.ui.screen.animation
 
+import wonky.product.materialyoucatalog.ui.screen.DemoSourceCode
+
 import androidx.compose.animation.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -80,6 +82,8 @@ fun AnimatedVisibilityScreen() {
         MaterialElementScreen(
             modifier = Modifier.height(96.dp),
             title = "AnimatedVisibility Sample",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                AnimatedVisibility_ShowHide(\n                    isVisible = showHide,\n                    enterTransition = combineEnterAnimation(selectedEnterAnimList),\n                    exitTransition = combineExitAnimation(selectedExitAnimList)\n                )\n            }") },
             componentContent = {
                 AnimatedVisibility_ShowHide(
                     isVisible = showHide,
@@ -153,6 +157,8 @@ fun AnimatedVisibilityScreen() {
 
         MaterialElementScreen(
             title = "AnimatedVisibilitySample1",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                AnimatedVisibilitySample1()\n            }") },
             componentContent = {
                 AnimatedVisibilitySample1()
             },
@@ -161,6 +167,8 @@ fun AnimatedVisibilityScreen() {
 
         MaterialElementScreen(
             title = "AnimatedVisibilitySample2",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                AnimatedVisibilitySample2()\n            }") },
             componentContent = {
                 AnimatedVisibilitySample2()
             },
@@ -169,6 +177,8 @@ fun AnimatedVisibilityScreen() {
 
         MaterialElementScreen(
             title = "Simple AnimatedVisibility",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                SimpleAnimatedVisibility(delayMs = simpleAnimatedVisibilityDuration)\n            }") },
             componentContent = {
                 SimpleAnimatedVisibility(delayMs = simpleAnimatedVisibilityDuration)
             },
@@ -177,6 +187,8 @@ fun AnimatedVisibilityScreen() {
 
         MaterialElementScreen(
             title = "Simple AnimatedVisibility2",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                SimpleAnimatedVisibility2()\n            }") },
             componentContent = {
                 SimpleAnimatedVisibility2()
             },
@@ -185,6 +197,8 @@ fun AnimatedVisibilityScreen() {
 
         MaterialElementScreen(
             title = "Simple AnimatedVisibility3",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                TransitionFadeInOut()\n            }") },
             componentContent = {
                 TransitionFadeInOut()
             },
@@ -193,6 +207,8 @@ fun AnimatedVisibilityScreen() {
 
         MaterialElementScreen(
             title = "Animatable Sample",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                AnimatableSample()\n            }") },
             componentContent = {
                 AnimatableSample()
             },
@@ -201,6 +217,8 @@ fun AnimatedVisibilityScreen() {
 
         MaterialElementScreen(
             title = "AnimateDpAsState Sample",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                AnimateDpAsStateSample()\n            }") },
             componentContent = {
                 AnimateDpAsStateSample()
             },
@@ -209,6 +227,8 @@ fun AnimatedVisibilityScreen() {
 
         MaterialElementScreen(
             title = "AnimateColorAsState Sample",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                AnimateColorAsStateSample()\n            }") },
             componentContent = {
                 AnimateColorAsStateSample()
             },
@@ -217,6 +237,8 @@ fun AnimatedVisibilityScreen() {
 
         MaterialElementScreen(
             title = "AnimateFloatAsState Sample",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                AnimateFloatAsStateSample()\n            }") },
             componentContent = {
                 AnimateFloatAsStateSample()
             },

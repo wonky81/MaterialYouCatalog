@@ -1,5 +1,7 @@
 package wonky.product.materialyoucatalog.ui.screen.selection
 
+import wonky.product.materialyoucatalog.ui.screen.DemoSourceCode
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -60,6 +62,8 @@ fun DatePickerScreen() {
         Overview(content = stringResource(R.string.overview_date_picker))
         MaterialElementScreen(
             title = "Date Picker",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                Column {\n                    Text(\"Selected Date : \${datePickerState.selectedDateMillis?.let { formatDate(it) }}\")\n                }\n            }") },
             componentContent = {
                 Column {
                     Text("Selected Date : ${datePickerState.selectedDateMillis?.let { formatDate(it) }}")
@@ -80,6 +84,8 @@ fun DatePickerScreen() {
 
         MaterialElementScreen(
             title = "Date Range Picker",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                Column {\n                    Text(\"Selected Start Date : \${dateRangePickerState.selectedStartDateMillis?.let { formatDate(it) }}\")\n                    Text(\"Selected End Date : \${dateRangePickerState.selectedEndDateMillis?.let { formatDate(it) }}\")\n                }\n            }") },
             componentContent = {
                 Column {
                     Text("Selected Start Date : ${dateRangePickerState.selectedStartDateMillis?.let { formatDate(it) }}")

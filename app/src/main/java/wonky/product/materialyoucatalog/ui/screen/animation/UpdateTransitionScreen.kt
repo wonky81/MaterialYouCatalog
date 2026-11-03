@@ -1,5 +1,7 @@
 package wonky.product.materialyoucatalog.ui.screen.animation
 
+import wonky.product.materialyoucatalog.ui.screen.DemoSourceCode
+
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
@@ -27,6 +29,8 @@ fun UpdateTransitionScreen(){
         MaterialElementScreen(
             modifier = Modifier.height(126.dp),
             title = "UpdateTransition Sample",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                MusicCardObject(currentState = currentState)\n            }") },
             componentContent = {
                 MusicCardObject(currentState = currentState)
             },

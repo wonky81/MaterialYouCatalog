@@ -1,5 +1,7 @@
 package wonky.product.materialyoucatalog.ui.screen.containment
 
+import wonky.product.materialyoucatalog.ui.screen.DemoSourceCode
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
@@ -32,6 +34,8 @@ fun CardScreen(
         Overview(stringResource(R.string.overview_card))
         MaterialElementScreen(
             title = "Filled Card",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                ElevationLevel.values().forEach {\n                    MYFilledCard(\n                        text = \"Filled Card ( \${it.dp} )\",\n                        defaultElevation = it.dp,\n                        disabledElevation =  it.dp\n                    )\n                }\n            }") },
             componentContent = {
                 ElevationLevel.values().forEach {
                     MYFilledCard(
@@ -47,6 +51,8 @@ fun CardScreen(
         )
         MaterialElementScreen(
             title = "Elevated Card",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                ElevationLevel.values().forEach {\n                    MYElevatedCard(\n                        text = \"Elevated Card ( \${it.dp} )\",\n                        defaultElevation = it.dp,\n                        disabledElevation =  it.dp\n                    )\n                }\n            }") },
             componentContent = {
                 ElevationLevel.values().forEach {
                     MYElevatedCard(
@@ -62,6 +68,8 @@ fun CardScreen(
         )
         MaterialElementScreen(
             title = "Outlined Card",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                ElevationLevel.values().forEach {\n                    MYOutlinedCard(\n                        text = \"Outlined Card ( \${it.dp} )\",\n                        defaultElevation = it.dp,\n                        disabledElevation =  it.dp\n                    )\n                }\n            }") },
             componentContent = {
                 ElevationLevel.values().forEach {
                     MYOutlinedCard(

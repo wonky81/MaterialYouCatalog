@@ -35,7 +35,11 @@ private val showcasesScreens = listOf(
     DrawerMenu.SamsungAlarm,
     DrawerMenu.CircularCarousel,
     DrawerMenu.FacebookLogin,
-    DrawerMenu.GoogleMail
+    DrawerMenu.GoogleMail,
+    DrawerMenu.TravelHome,
+    DrawerMenu.FinanceDashboard,
+    DrawerMenu.WellnessRoutine,
+    DrawerMenu.SpaceExplorer,
     //DrawerMenu.SamsungSettings,
     //DrawerMenu.YoutubeMusic
 )
@@ -48,10 +52,12 @@ private val styleScreens = listOf(
 
 private val actionsScreens = listOf(
     DrawerMenu.Buttons,
+    DrawerMenu.SwipeToDismiss,
 )
 
 private val communicationScreens = listOf(
-    DrawerMenu.ProgressIndicators
+    DrawerMenu.ProgressIndicators,
+    DrawerMenu.Snackbars,
 )
 
 private val containmentScreens = listOf(
@@ -60,7 +66,9 @@ private val containmentScreens = listOf(
     DrawerMenu.Tooltips,
     DrawerMenu.Badges,
     DrawerMenu.Tab,
-    DrawerMenu.Carousel
+    DrawerMenu.Carousel,
+    DrawerMenu.BottomSheets,
+    DrawerMenu.Lists,
 )
 
 private val navigationScreens = listOf(
@@ -72,7 +80,11 @@ private val navigationScreens = listOf(
 private val selectionScreens = listOf(
     DrawerMenu.Chips,
     DrawerMenu.Sliders,
-    DrawerMenu.DatePickers
+    DrawerMenu.DatePickers,
+    DrawerMenu.Checkboxes,
+    DrawerMenu.RadioButtons,
+    DrawerMenu.Switches,
+    DrawerMenu.TimePickers,
 )
 
 private val textInputsScreens = listOf(
@@ -88,7 +100,8 @@ private val animationScreens = listOf(
 
 private val layoutScreens = listOf(
     DrawerMenu.ColumnAndRow,
-    DrawerMenu.Box
+    DrawerMenu.Box,
+    DrawerMenu.Dividers,
 )
 
 @Composable

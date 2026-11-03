@@ -1,5 +1,7 @@
 package wonky.product.materialyoucatalog.ui.screen.animation
 
+import wonky.product.materialyoucatalog.ui.screen.DemoSourceCode
+
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
@@ -28,6 +30,8 @@ fun AnimateAsStateScreen() {
         MaterialElementScreen(
             modifier = Modifier.height(126.dp),
             title = "AnimateDpAsState Sample",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                AnimateDpAsStateSample(\n                    expanded = expandedByDp\n                )\n            }") },
             componentContent = {
                 AnimateDpAsStateSample(
                     expanded = expandedByDp
@@ -44,6 +48,8 @@ fun AnimateAsStateScreen() {
 
         MaterialElementScreen(
             title = "AnimateColorAsState Sample",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                AnimateColorAsStateSample(\n                    needColorChange = colorChangedByColor\n                )\n\n            }") },
             componentContent = {
                 AnimateColorAsStateSample(
                     needColorChange = colorChangedByColor
@@ -61,6 +67,8 @@ fun AnimateAsStateScreen() {
 
         MaterialElementScreen(
             title = "AnimateFloatAsState Sample",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                AnimateFloatAsStateSample(\n                    isRotated = isRotatedByFloat,\n                )\n\n            }") },
             componentContent = {
                 AnimateFloatAsStateSample(
                     isRotated = isRotatedByFloat,

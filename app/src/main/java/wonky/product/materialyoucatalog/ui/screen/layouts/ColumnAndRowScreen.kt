@@ -1,5 +1,7 @@
 package wonky.product.materialyoucatalog.ui.screen.layouts
 
+import wonky.product.materialyoucatalog.ui.screen.DemoSourceCode
+
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -117,6 +119,8 @@ fun ColumnAndRowScreen() {
         MaterialElementScreen(
             modifier = Modifier.height(180.dp),
             title = "Column",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                Column(\n                    modifier = Modifier\n                        .fillMaxSize()\n                        .padding(6.dp)\n                        .border(width = 1.dp, color = MaterialTheme.colorScheme.primary),\n                    horizontalAlignment = columnHorizontal.alignmentHorizontal,\n                    verticalArrangement = columnVertical.arrangementVertical\n                ) {\n                    Text(\n                        text = \"Item 1\",\n                        color = Color.Red\n                    )\n                    Text(\n                        text = \"Item 2\",\n                        color = Color.Green\n                    )\n                    Text(\n                        text = \"Item 3\",\n                        color = Color.Blue\n                    )\n                }\n            }") },
             componentContent = {
                 Column(
                     modifier = Modifier
@@ -164,6 +168,8 @@ fun ColumnAndRowScreen() {
         MaterialElementScreen(
             modifier = Modifier.height(180.dp),
             title = "Row",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                Row(\n                    modifier = Modifier\n                        .fillMaxSize()\n                        .padding(6.dp)\n                        .border(width = 1.dp, color = MaterialTheme.colorScheme.primary),\n                    horizontalArrangement = rowHorizontal.arrangementHorizontal,\n                    verticalAlignment = rowVertical.alignmentVertical\n                ) {\n                    Text(\n                        text = \"Item 1\",\n                        color = Color.Red\n                    )\n                    Text(\n                        text = \"Item 2\",\n                        color = Color.Green\n                    )\n                    Text(\n                        text = \"Item 3\",\n                        color = Color.Blue\n                    )\n                }\n            }") },
             componentContent = {
                 Row(
                     modifier = Modifier
@@ -213,6 +219,8 @@ fun ColumnAndRowScreen() {
         MaterialElementScreen(
             modifier = Modifier.height(180.dp),
             title = "FlowColumn",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                FlowColumn(\n                    modifier = Modifier\n                        .fillMaxSize()\n                        .padding(6.dp)\n                        .border(width = 1.dp, color = MaterialTheme.colorScheme.primary),\n                    horizontalArrangement = flowColumnHorizontal.arrangementHorizontal,\n                    verticalArrangement = flowColumnVertical.arrangementVertical\n                ) {\n                    flowColumnItems.forEach {\n                        Text(\n                            modifier = Modifier.padding(horizontal = 6.dp),\n                            text = \"Item \${it.itemNo}\",\n                            color = it.itemColor\n                        )\n                    }\n                }\n            }") },
             componentContent = {
                 FlowColumn(
                     modifier = Modifier
@@ -278,6 +286,8 @@ fun ColumnAndRowScreen() {
         MaterialElementScreen(
             modifier = Modifier.height(180.dp),
             title = "FlowRow",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                FlowRow(\n                    modifier = Modifier\n                        .fillMaxSize()\n                        .padding(6.dp)\n                        .border(width = 1.dp, color = MaterialTheme.colorScheme.primary),\n                    horizontalArrangement = flowRowHorizontal.arrangementHorizontal,\n                    verticalArrangement = flowRowVertical.arrangementVertical\n                ) {\n                    flowRowItems.forEach {\n                        Text(\n                            modifier = Modifier.padding(horizontal = 6.dp),\n                            text = \"Item \${it.itemNo}\",\n                            color = it.itemColor\n                        )\n                    }\n                }\n            }") },
             componentContent = {
                 FlowRow(
                     modifier = Modifier

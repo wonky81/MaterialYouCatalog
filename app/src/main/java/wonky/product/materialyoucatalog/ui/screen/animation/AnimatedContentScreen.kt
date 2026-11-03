@@ -1,5 +1,7 @@
 package wonky.product.materialyoucatalog.ui.screen.animation
 
+import wonky.product.materialyoucatalog.ui.screen.DemoSourceCode
+
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
@@ -24,6 +26,8 @@ fun AnimatedContentScreen(){
         MaterialElementScreen(
             modifier = Modifier.height(126.dp),
             title = "AnimatedContent Sample",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                AnimateContentSample(number = number)\n            }") },
             componentContent = {
                 AnimateContentSample(number = number)
             },

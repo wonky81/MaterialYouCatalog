@@ -1,5 +1,7 @@
 package wonky.product.materialyoucatalog.ui.screen.layouts
 
+import wonky.product.materialyoucatalog.ui.screen.DemoSourceCode
+
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -47,6 +49,8 @@ fun BoxScreen() {
         MaterialElementScreen(
             modifier = Modifier.height(180.dp),
             title = "Box Content Alignment",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                Box(\n                    modifier = Modifier\n                        .fillMaxSize()\n                        .padding(6.dp)\n                        .border(width = 1.dp, color = MaterialTheme.colorScheme.primary),\n                    contentAlignment = boxContentAlignment.alignment,\n                ) {\n                    Text(\n                        text = \"Box Item\",\n                        color = Color.Red\n                    )\n                }\n            }") },
             componentContent = {
                 Box(
                     modifier = Modifier
@@ -76,6 +80,8 @@ fun BoxScreen() {
         MaterialElementScreen(
             modifier = Modifier.height(180.dp),
             title = "Box Items Alignment",
+            hasSourceCode = true,
+            sourceCodeContent = { DemoSourceCode("componentContent = {\n                Box(\n                    modifier = Modifier\n                        .fillMaxSize()\n                        .padding(6.dp)\n                        .border(width = 1.dp, color = MaterialTheme.colorScheme.primary),\n                ) {\n                    Text(\n                        modifier = Modifier.align(boxItem1Alignment.alignment),\n                        text = \"Item 1\",\n                        color = Color.Red\n                    )\n                    Text(\n                        modifier = Modifier.align(boxItem2Alignment.alignment),\n                        text = \"Item 2\",\n                        color = Color.Green\n                    )\n                    Text(\n                        modifier = Modifier.align(boxItem3Alignment.alignment),\n                        text = \"Item 3\",\n                        color = Color.Blue\n                    )\n                }\n            }") },
             componentContent = {
                 Box(
                     modifier = Modifier

@@ -41,6 +41,10 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import wonky.product.materialyoucatalog.core.sourcecode_viewer.colorize
+import wonky.product.materialyoucatalog.core.sourcecode_viewer.functionColor
+import wonky.product.materialyoucatalog.core.sourcecode_viewer.parameterColor
+import wonky.product.materialyoucatalog.core.sourcecode_viewer.valueColor
 import wonky.product.materialyoucatalog.ui.screen.layouts.AlignmentHorizontalProperties
 import wonky.product.materialyoucatalog.ui.screen.layouts.AlignmentVerticalProperties
 import wonky.product.materialyoucatalog.ui.screen.layouts.ArrangementHorizontalProperties
@@ -272,6 +276,21 @@ fun MaterialElementScreen(
         }
     }
 
+    Spacer8v()
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.dp, color = MaterialTheme.colorScheme.surfaceVariant )
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 24.dp)
+        ){
+            componentContent()
+        }
+    }
     if(expandCodeViewer){
         Spacer8v()
         Surface(
@@ -290,24 +309,22 @@ fun MaterialElementScreen(
             }
         }
     }
-
-    Spacer8v()
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
-        border = BorderStroke(1.dp, color = MaterialTheme.colorScheme.surfaceVariant )
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 24.dp)
-        ){
-            componentContent()
-        }
-    }
     Spacer8v()
     controlContent()
+}
+
+@Composable
+fun DemoSourceCode(code: String) {
+    val codeColors = listOf(
+        "\\b(Modifier|Text|Button|Surface|Row|Column|Box|ListItem|Checkbox|Switch|RadioButton|Slider|Card|AnimatedVisibility|AnimatedContent|SwipeToDismissBox)\\b" to functionColor,
+        "\\b(on[A-Z]\\w*|modifier|content|state|value|enabled|checked|expanded|color|shape|headlineContent)\\b" to parameterColor,
+        "\\b(true|false|null|remember|mutableStateOf|mutableIntStateOf|mutableFloatStateOf)\\b" to valueColor,
+    )
+    Text(
+        text = colorize(code, codeColors),
+        style = MaterialTheme.typography.bodySmall,
+        modifier = Modifier.padding(horizontal = 8.dp)
+    )
 }
 
 @Composable

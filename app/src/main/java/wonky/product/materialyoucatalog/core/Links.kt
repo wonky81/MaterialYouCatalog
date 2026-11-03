@@ -26,3 +26,7 @@ const val TabLink = "https://github.com/wonky81/MaterialYouCatalog/blob/dev/app/
 const val ColumnAndRowLink = "https://github.com/wonky81/MaterialYouCatalog/blob/dev/app/src/main/java/wonky/product/materialyoucatalog/ui/screen/layouts/ColumnAndRowScreen.kt#L39"
 const val BoxLink = "https://github.com/wonky81/MaterialYouCatalog/blob/dev/app/src/main/java/wonky/product/materialyoucatalog/ui/screen/layouts/BoxScreen.kt#L26"
 const val CarouselLink = "https://github.com/wonky81/MaterialYouCatalog/blob/dev/app/src/main/java/wonky/product/materialyoucatalog/ui/screen/containment/CarouselScreen.kt#L41"
+const val TravelHomeScreenLink = "https://github.com/wonky81/MaterialYouCatalog/blob/dev/app/src/main/java/wonky/product/materialyoucatalog/ui/screen/showcases/travel/TravelHomeScreen.kt"
+const val FinanceDashboardScreenLink = "https://github.com/wonky81/MaterialYouCatalog/blob/dev/app/src/main/java/wonky/product/materialyoucatalog/ui/screen/showcases/finance/FinanceDashboardScreen.kt"
+const val WellnessRoutineScreenLink = "https://github.com/wonky81/MaterialYouCatalog/blob/dev/app/src/main/java/wonky/product/materialyoucatalog/ui/screen/showcases/wellness/WellnessRoutineScreen.kt"
+const val SpaceExplorerScreenLink = "https://github.com/wonky81/MaterialYouCatalog/blob/dev/app/src/main/java/wonky/product/materialyoucatalog/ui/screen/showcases/space/SpaceExplorerScreen.kt"

@@ -5,24 +5,35 @@ import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.AllInbox
 import androidx.compose.material.icons.filled.Animation
 import androidx.compose.material.icons.filled.Badge
+import androidx.compose.material.icons.filled.AccessTime
+import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.CardMembership
+import androidx.compose.material.icons.filled.CheckBox
 import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Dialpad
 import androidx.compose.material.icons.filled.DoorSliding
 import androidx.compose.material.icons.filled.DragIndicator
+import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.FontDownload
+import androidx.compose.material.icons.filled.HorizontalRule
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.Login
 import androidx.compose.material.icons.filled.Mail
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.RadioButtonChecked
+import androidx.compose.material.icons.filled.RocketLaunch
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SmartButton
+import androidx.compose.material.icons.filled.SelfImprovement
+import androidx.compose.material.icons.filled.Swipe
+import androidx.compose.material.icons.filled.ToggleOn
 import androidx.compose.material.icons.filled.Tab
 import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.filled.ViewCarousel
@@ -40,9 +51,11 @@ sealed class DrawerMenu(val title: String, val route: String, val icon: ImageVec
 
     //Actions
     object Buttons : DrawerMenu("Buttons", "Actions/Buttons", Icons.Filled.SmartButton)
+    object SwipeToDismiss : DrawerMenu("SwipeToDismiss", "Actions/SwipeToDismiss", Icons.Filled.Swipe)
 
     //Communication
     object ProgressIndicators : DrawerMenu("ProgressIndicators", "Communication/ProgressIndicators", Icons.Filled.DragIndicator)
+    object Snackbars : DrawerMenu("Snackbars", "Communication/Snackbars", Icons.Filled.Notifications)
 
     //Containment
     object Cards : DrawerMenu("Cards", "Containment/Cards", Icons.Filled.CardMembership)
@@ -53,6 +66,8 @@ sealed class DrawerMenu(val title: String, val route: String, val icon: ImageVec
     object Badges : DrawerMenu("Badges", "Containment/Badges", Icons.Filled.Badge)
 
     object Carousel : DrawerMenu("Carousel", "Containment/Carousel", Icons.Filled.ViewCarousel)
+    object BottomSheets : DrawerMenu("BottomSheets", "Containment/BottomSheets", Icons.Filled.DoorSliding)
+    object Lists : DrawerMenu("Lists", "Containment/Lists", Icons.Filled.List)
 
     //Navigation
     object AppBar : DrawerMenu("AppBar", "Navigation/AppBar", Icons.Filled.ViewSidebar)
@@ -65,6 +80,10 @@ sealed class DrawerMenu(val title: String, val route: String, val icon: ImageVec
     object Sliders : DrawerMenu("Sliders", "Selection/Sliders", Icons.Filled.DoorSliding)
 
     object DatePickers: DrawerMenu("DatePickers", "Selection/DatePickers", Icons.Filled.DateRange)
+    object Checkboxes : DrawerMenu("Checkboxes", "Selection/Checkboxes", Icons.Filled.CheckBox)
+    object RadioButtons : DrawerMenu("RadioButtons", "Selection/RadioButtons", Icons.Filled.RadioButtonChecked)
+    object Switches : DrawerMenu("Switches", "Selection/Switches", Icons.Filled.ToggleOn)
+    object TimePickers : DrawerMenu("TimePickers", "Selection/TimePickers", Icons.Filled.AccessTime)
 
     //TextInputs
     object TextFields : DrawerMenu("TextFields", "TextInputs/TextFields", Icons.Filled.TextFields)
@@ -78,6 +97,7 @@ sealed class DrawerMenu(val title: String, val route: String, val icon: ImageVec
     object ColumnAndRow: DrawerMenu("Column and Row", "Layouts/ColumnAndRow", Icons.Filled.Layers)
 
     object Box: DrawerMenu("Box", "Layouts/Box", Icons.Filled.AllInbox)
+    object Dividers: DrawerMenu("Dividers", "Layouts/Dividers", Icons.Filled.HorizontalRule)
 
     // Showcases
     object SamsungAlarm : DrawerMenu("SamsungAlarm", "Showcases/SamsungAlarm", Icons.Filled.Alarm)
@@ -88,6 +108,10 @@ sealed class DrawerMenu(val title: String, val route: String, val icon: ImageVec
     object SamsungSettings: DrawerMenu("SamsungSettings","Showcases/SamsungSettings", Icons.Filled.Settings)
     object GoogleMail: DrawerMenu("GoogleMail", "Showcases/GoogleMail", Icons.Filled.Mail)
     object YoutubeMusic: DrawerMenu("YoutubeMusic", "Showcases/YoutubeMusic", Icons.Filled.LibraryMusic)
+    object TravelHome: DrawerMenu("Travel Home", "Showcases/TravelHome", Icons.Filled.Explore)
+    object FinanceDashboard : DrawerMenu("Finance Dashboard", "Showcases/FinanceDashboard", Icons.Filled.AccountBalance)
+    object WellnessRoutine : DrawerMenu("Wellness Routine", "Showcases/WellnessRoutine", Icons.Filled.SelfImprovement)
+    object SpaceExplorer : DrawerMenu("Space Explorer", "Showcases/SpaceExplorer", Icons.Filled.RocketLaunch)
 
 
 }
